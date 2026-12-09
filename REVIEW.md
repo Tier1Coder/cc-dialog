@@ -3,7 +3,7 @@
 Check each item against the diff. Cite the AC, BR or TR ID for any finding.
 
 - Correctness: does the change meet the acceptance criteria it claims (`docs/sdlc/spec/acceptance-criteria.md`)?
-- Half-duplex: the microphone is never open while Claude works or speaks, and opens no earlier than 300 ms after playback ends (TR-5).
+- Half-duplex: the microphone is never open while Claude works or speaks, and opens no earlier than the TR-5 delay after playback ends.
 - Permissions: no spoken input can approve anything (BR-8).
 - Network: none outside setup; no telemetry (TR-7).
 - Secrets and data: no secrets, voice recordings or models committed.

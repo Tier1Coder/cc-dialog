@@ -4,8 +4,8 @@ Technical requirements state constraints the solution must respect. They are not
 
 | ID | Requirement |
 |----|-------------|
-| TR-1 | Architecture: a Claude Code mod (TypeScript, function hooks) plus a Python speech sidecar process. They communicate as JSON Lines over the sidecar's stdin and stdout. The protocol is documented in `docs/architecture/protocol.md`. |
-| TR-2 | Python 3.15 or newer. Dependencies are kept minimal and at their latest versions (currently sherpa-onnx 2.0.4 for VAD, STT and TTS, and numpy 2.5.5). Python tooling: uv, ruff, ty, pytest. Mod tooling: TypeScript 7 and Biome. |
+| TR-1 | Architecture: a Claude Code mod (TypeScript, function hooks) plus a Python speech sidecar process. They communicate as JSON Lines over the sidecar's stdin and stdout. The protocol will be specified in `docs/architecture/protocol.md` in stage 2. |
+| TR-2 | Python 3.15 or newer. Dependencies are kept minimal and at their latest versions; the pinned versions live in `pyproject.toml` and `uv.lock`. sherpa-onnx provides VAD, STT and TTS, alongside numpy. Python tooling: uv, ruff, ty, pytest. Mod tooling: TypeScript 7 and Biome. |
 | TR-3 | CPU only. Speech models are downloaded to the user data directory (XDG data home, for example `~/.local/share/cc-dialog`) and verified by SHA-256 before use. |
 | TR-4 | Performance targets on the reference machine, to be confirmed by the stage 1 benchmark: speech-to-text result within 3 s after the end-of-speech silence window closes (the silence window itself, about 1.5 s, is not counted); sidecar peak RAM at most 2 GB; idle CPU at most 2 % while Claude works. |
 | TR-5 | Half-duplex operation: the microphone opens no earlier than 300 ms after playback ends, and stays closed while Claude works, including subagents and background tasks. |

@@ -22,7 +22,7 @@ Status: draft. Requirements are in [spec/](spec/); this plan refers to them by I
 - `cc-dialog bench` records about 50 sentences from `evals/speech/` via `arecord`.
 - Compare Parakeet v3 and Whisper large-v3-turbo on meaning preserved, latency and RAM.
 - Blind listening test of Supertonic 3 against Piper.
-- Threshold: at least 90 % meaning preserved and at most 3 s. A Polish "tak" rendered in Cyrillic disqualifies Parakeet as the only model.
+- Threshold: at least 90 % meaning preserved and speech-to-text latency within the TR-4 target. A Polish "tak" rendered in Cyrillic disqualifies Parakeet as the only model.
 - Gate: owner picks model and voice; recorded as ADR 0002. Recordings stay local.
 
 ## Stage 2: Mod spike (Design + Test)
@@ -34,7 +34,7 @@ Status: draft. Requirements are in [spec/](spec/); this plan refers to them by I
 
 ## Stage 3: Working version (Build + Test)
 
-- `audio.py`, VAD in `speech.py` (Silero, about 1.5 s end silence, beeps), `speakable.py`, full serve, turn logic in the mod.
+- `audio.py`, VAD in `speech.py` (Silero, end-of-speech silence window per TR-4, beeps), `speakable.py`, full serve, turn logic in the mod.
 - Unit, integration (WAV to text to speech file, network blocked) and e2e tests.
 - Manual acceptance, including one real coding task by voice.
 

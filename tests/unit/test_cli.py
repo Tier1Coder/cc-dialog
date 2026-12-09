@@ -1,6 +1,6 @@
 from cc_dialog.cli import main
 
 
-def test_unknown_command_exits_with_usage_error(capsys):
+def test_commands_not_implemented_yet(capsys):
     assert main(["serve"]) == 2
     assert "not implemented" in capsys.readouterr().err

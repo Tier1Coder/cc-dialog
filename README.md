@@ -59,7 +59,7 @@ Polish and English first. The Parakeet model covers 25 European languages; other
 - Linux with PipeWire or ALSA (`pw-play`, `arecord`).
 - Claude Code 2.1.341 or newer.
 - [uv](https://docs.astral.sh/uv/); it installs Python 3.15.
-- About 1-2 GB of free RAM (estimate, to be confirmed by the stage 1 benchmark).
+- Enough free RAM for the sidecar (see the TR-4 target in `docs/sdlc/spec/technical-requirements.md`; to be confirmed by the stage 1 benchmark).
 
 ## Installation (available from v0.1)
 

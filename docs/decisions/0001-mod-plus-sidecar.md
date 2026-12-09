@@ -1,6 +1,6 @@
 # 0001. Claude Code mod plus local Python sidecar
 
-- Status: Accepted (to be confirmed by the stage 2 spike)
+- Status: Proposed — pending owner approval at the stage 0 gate; to be confirmed by the stage 2 spike
 - Date: 2026-12-09
 
 ## Context
@@ -14,7 +14,7 @@ cc-dialog aims to let a user hold a spoken conversation with Claude Code, with s
 
 A two-round design review (see [the design review](../research/design-review/README.md)) produced ten independent proposals. Nine of ten designers and all three judges chose the architecture recorded here. A survey of existing projects (see [prior art](../research/prior-art.md)) found none that meets the requirements.
 
-Claude Code mods provide the necessary hooks into the session: a mod can open a two-way child process (`$.process.open`, Claude Code 2.1.336 or later), submit text as the user (`$.prompt.submit` with `asUser`), and read the final answer at `turn.complete`.
+Claude Code mods provide the necessary hooks into the session: a mod can open a two-way child process (`$.process.open`, introduced in Claude Code 2.1.336), submit text as the user (`$.prompt.submit` with `asUser`), and read the final answer at `turn.complete`.
 
 ## Decision
 
@@ -42,7 +42,7 @@ Negative and risks:
 
 - Esc lock-out: after the user presses Esc, mod submissions are refused until the user types something. The mod must detect this state and tell the user, and voice-only recovery is not possible.
 - Plugin-origin prompts: prompts submitted by a mod keep plugin origin even with `asUser`. Behaviour under auto mode and permission handling must be tested explicitly.
-- The mod API is young and may change; the project depends on Claude Code 2.1.336 or later.
+- The mod API is young and may change; the project depends on Claude Code 2.1.341 or later.
 - Two runtimes (TypeScript and Python) must be installed and kept in sync.
 - Permission prompts are announced by voice but approved by keyboard.
 
