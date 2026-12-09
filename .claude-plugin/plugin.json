@@ -1,0 +1,10 @@
+{
+  "name": "cc-dialog",
+  "version": "0.0.0",
+  "description": "Two-way voice conversations for Claude Code, processed locally.",
+  "author": { "name": "Tier1Coder" },
+  "homepage": "https://github.com/Tier1Coder/cc-dialog",
+  "repository": "https://github.com/Tier1Coder/cc-dialog",
+  "license": "MIT",
+  "keywords": ["voice", "speech", "conversation", "accessibility"]
+}
