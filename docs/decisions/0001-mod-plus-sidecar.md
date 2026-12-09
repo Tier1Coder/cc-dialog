@@ -1,6 +1,6 @@
 # 0001. Claude Code mod plus local Python sidecar
 
-- Status: Proposed — pending owner approval at the stage 0 gate; to be confirmed by the stage 2 spike
+- Status: Accepted (owner approval 2026-12-09); to be confirmed by the stage 2 spike
 - Date: 2026-12-09
 
 ## Context

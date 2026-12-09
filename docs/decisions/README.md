@@ -6,7 +6,7 @@ This directory holds the Architecture Decision Records (ADRs) of cc-dialog. Each
 
 | ID | Title | Status |
 |----|-------|--------|
-| [0001](0001-mod-plus-sidecar.md) | Claude Code mod plus local Python sidecar | Proposed — pending owner approval at the stage 0 gate; to be confirmed by the stage 2 spike |
+| [0001](0001-mod-plus-sidecar.md) | Claude Code mod plus local Python sidecar | Accepted (owner approval 2026-12-09); to be confirmed by the stage 2 spike |
 
 ## Conventions
 

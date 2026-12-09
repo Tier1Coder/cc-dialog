@@ -42,4 +42,4 @@ Developers who want to talk through ideas with Claude Code and drive it hands-fr
 
 ## Status
 
-Draft — awaiting owner approval.
+Approved by the owner on 2026-12-09 (stage 0 gate).
