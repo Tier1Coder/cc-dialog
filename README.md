@@ -59,7 +59,7 @@ v0.1 covers the languages that Supertonic 3 supports for speech output; Whisper 
 - Linux with PipeWire or ALSA (`pw-play`, `arecord`).
 - Claude Code 2.1.341 or newer.
 - [uv](https://docs.astral.sh/uv/); it installs Python 3.15.
-- Enough free RAM for the sidecar (see the TR-4 target in `docs/sdlc/spec/technical-requirements.md`; the stage 1 benchmark measured about 1.2 GB peak for the speech models).
+- Enough free RAM for the sidecar (see the TR-4 target in `docs/sdlc/spec/technical-requirements.md`; the stage 1 benchmark measured about 1.6 GB peak for the default recognizer, plus the voice model).
 
 ## Installation (available from v0.1)
 
