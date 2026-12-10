@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 ALL_MODELS = "parakeet,whisper,vad,supertonic"
 
@@ -54,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
     bsub = bench.add_subparsers(dest="bench_command", required=True)
     record = bsub.add_parser("record", help="record the benchmark sentences")
     record.add_argument("--from", dest="start", metavar="ID")
-    record.add_argument("--sentences", default="evals/speech/sentences.tsv")
+    record.add_argument("--sentences", type=Path, default=Path("evals/speech/sentences.tsv"))
     stt = bsub.add_parser("stt", help="compare speech-to-text models")
     stt.add_argument("--models", type=split, default=["parakeet", "whisper"])
     worker = bsub.add_parser("stt-worker", help="internal: transcribe in a child process")

@@ -1,3 +1,4 @@
+from pathlib import Path
 from unittest.mock import patch
 
 from cc_dialog import cli
@@ -33,7 +34,7 @@ def test_bench_stt_and_tts_defaults():
 def test_dispatch_calls_bench_handlers():
     with patch("cc_dialog.bench.run_record", return_value=0) as record:
         assert cli.main(["bench", "record"]) == 0
-    record.assert_called_once_with(None, "evals/speech/sentences.tsv")
+    record.assert_called_once_with(None, Path("evals/speech/sentences.tsv"))
     with patch("cc_dialog.bench.run_stt", return_value=0) as stt:
         assert cli.main(["bench", "stt", "--models", "whisper"]) == 0
     stt.assert_called_once_with(["whisper"])
@@ -49,3 +50,10 @@ def test_dispatch_setup():
     with patch("cc_dialog.models.ensure") as ensure:
         assert cli.main(["setup", "--models", "vad"]) == 0
     assert ensure.call_args.args[0] == "vad"
+
+
+def test_default_sentences_path_loads_the_benchmark_set():
+    from cc_dialog import bench
+
+    args = cli.build_parser().parse_args(["bench", "record"])
+    assert len(bench.load_sentences(args.sentences)) == 50
