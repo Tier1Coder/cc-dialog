@@ -12,6 +12,7 @@ node_modules/
 # Local data: models and voice recordings never go to git
 models/
 evals/speech/recordings/
+evals/speech/results/*.json
 *.wav
 !tests/fixtures/**/*.wav
 # Secrets and OS files

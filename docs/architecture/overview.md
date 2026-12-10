@@ -12,7 +12,7 @@ Runs inside Claude Code and owns turn-taking. It starts the sidecar with `$.proc
 
 ### Sidecar (Python)
 
-Runs as a child process, CPU only, and owns all audio: microphone capture (`arecord`), voice activity detection (Silero VAD), speech-to-text (Parakeet TDT 0.6B v3 as the starting point; Whisper large-v3-turbo as a slower, wider option), text-to-speech (engine to be settled by listening tests), and playback (`pw-play`). The sidecar plays audio itself because mod audio is silent in a Linux terminal.
+Runs as a child process, CPU only, and owns all audio: microphone capture (`arecord`), voice activity detection (Silero VAD), speech-to-text (Parakeet TDT 0.6B v3), text-to-speech (Supertonic 3, speaker 5), see [ADR 0002](../decisions/0002-speech-models.md), and playback (`pw-play`). The sidecar plays audio itself because mod audio is silent in a Linux terminal.
 
 ### Half-duplex rule
 

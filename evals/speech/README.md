@@ -25,4 +25,4 @@ The Polish text is test data. It is an allowed exception to the repository's Eng
 
 ## Results
 
-Results are stored in `evals/speech/results/` as summary Markdown only. No audio is stored there.
+Results are stored in `evals/speech/results/` as summary Markdown only. No audio is stored there. `stt.md` compares speech-to-text models, `tts.md` ranks voices and `tts-mixed.md` ranks ways of voicing English terms in Polish sentences. The raw per-utterance JSON stays local (git-ignored). The decision is in [ADR 0002](../../docs/decisions/0002-speech-models.md).

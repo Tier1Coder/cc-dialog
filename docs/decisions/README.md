@@ -7,6 +7,7 @@ This directory holds the Architecture Decision Records (ADRs) of cc-dialog. Each
 | ID | Title | Status |
 |----|-------|--------|
 | [0001](0001-mod-plus-sidecar.md) | Claude Code mod plus local Python sidecar | Accepted (owner approval 2026-12-09); to be confirmed by the stage 2 spike |
+| [0002](0002-speech-models.md) | Speech models and voice | Accepted (owner approval 2026-12-10) |
 
 ## Conventions
 
