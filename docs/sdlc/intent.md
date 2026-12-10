@@ -35,7 +35,7 @@ Developers who want to talk through ideas with Claude Code and drive it hands-fr
 
 ## Open questions
 
-- Are the performance targets in TR-4 achievable on the reference machine? To be confirmed by the stage 1 benchmark.
+- Are the performance targets in TR-4 achievable on the reference machine? Answered by the stage 1 benchmark: yes, after revising the latency target (ADR 0003).
 - Which speech models give acceptable Polish and English quality within the TR-4 budget, and under which licences?
 - Which spoken exit phrases beyond "koniec rozmowy" and "stop dialog" are worth supporting, and how are they kept from firing on ordinary speech?
 - How should the mod learn that subagents and background tasks have finished, so the microphone reopens at the right moment?

@@ -24,6 +24,7 @@ Status: draft. Requirements are in [spec/](spec/); this plan refers to them by I
 - Blind listening test of Supertonic 3 against Piper.
 - Threshold: at least 90 % meaning preserved and speech-to-text latency within the TR-4 target. A Polish "tak" rendered in Cyrillic disqualifies Parakeet as the only model.
 - Gate: owner picks model and voice; recorded as ADR 0002. Recordings stay local.
+- Done 2026-12-10: Parakeet v3 and Supertonic speaker 5 chosen, see [ADR 0002](../decisions/0002-speech-models.md).
 
 ## Stage 2: Mod spike (Design + Test)
 

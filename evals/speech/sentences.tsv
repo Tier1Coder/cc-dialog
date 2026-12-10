@@ -1,0 +1,51 @@
+id	lang	category	text
+pl-01	pl	conversation	Co myślisz o tym pomyśle?
+pl-02	pl	conversation	Zrób przerwę i podsumuj, co zrobiłeś.
+pl-03	pl	conversation	Wytłumacz mi, dlaczego ten test przestał przechodzić.
+pl-04	pl	conversation	Jaki masz plan na resztę dnia?
+pl-05	pl	conversation	Pokaż mi, które pliki zmieniłeś.
+pl-06	pl	conversation	Nie jestem pewien, czy to dobre rozwiązanie.
+pl-07	pl	conversation	Możesz to napisać prościej i krócej?
+pl-08	pl	conversation	Przeczytaj mi jeszcze raz ostatnią wiadomość.
+pl-09	pl	conversation	Zapytaj mnie, jeśli czegoś nie rozumiesz.
+pl-10	pl	conversation	Najpierw sprawdź, czy ten błąd się powtarza.
+pl-11	pl	conversation	Wróćmy do poprzedniego zadania i dokończmy je.
+pl-12	pl	conversation	Który z tych dwóch wariantów jest bezpieczniejszy?
+pl-13	pl	conversation	Nie zmieniaj niczego, dopóki nie zatwierdzę planu.
+pl-14	pl	conversation	Dziękuję, na dzisiaj to wszystko, jutro kontynuujemy.
+pl-15	pl	conversation	Zacznij od najprostszej wersji, a potem ją rozbudujemy.
+pl-16	pl	conversation	Podaj trzy największe ryzyka w tym projekcie.
+mix-01	pl	mixed	Odpal pytest na module speech i pokaż, co failuje.
+mix-02	pl	mixed	Zrób commit i wypchnij brancha na origin.
+mix-03	pl	mixed	Dodaj endpoint GET do API i napisz test integracyjny.
+mix-04	pl	mixed	Otwórz pull request i dopisz opis zmian.
+mix-05	pl	mixed	Zrób merge brancha main i rozwiąż konflikty.
+mix-06	pl	mixed	Zrefaktoruj tę funkcję, żeby była async.
+mix-07	pl	mixed	Zrób deploy na staging i sprawdź logi.
+mix-08	pl	mixed	Przepisz ten moduł na TypeScript.
+mix-09	pl	mixed	Zbuduj obraz Dockera i uruchom kontener lokalnie.
+mix-10	pl	mixed	Sparsuj ten JSON i obsłuż brakujące pola.
+mix-11	pl	mixed	Zaktualizuj README i dodaj instrukcję instalacji.
+mix-12	pl	mixed	Uruchom npm install i napraw ostrzeżenia.
+mix-13	pl	mixed	Dodaj hook, który odpali się przed każdym commitem.
+mix-14	pl	mixed	CI się wywala na etapie lint, popraw to.
+mix-15	pl	mixed	Odpal lint i popraw wszystkie błędy formatowania.
+mix-16	pl	mixed	Sprawdź, dlaczego build w CI trwa tak długo.
+en-01	en	english	Run the unit tests and tell me which ones fail.
+en-02	en	english	What do you think about this approach?
+en-03	en	english	Summarize what you changed in the last commit.
+en-04	en	english	Create a new branch and open a pull request.
+en-05	en	english	Refactor this function to use async and await.
+en-06	en	english	Why is the build failing on CI?
+en-07	en	english	Add a README section explaining how to install the dependencies.
+en-08	en	english	Read the config file and explain what each option does.
+en-09	en	english	Please stop and wait for my confirmation before continuing.
+en-10	en	english	Show me the diff for the TypeScript files only.
+short-01	pl	short	tak
+short-02	pl	short	nie
+short-03	pl	short	nie, cofnij to
+short-04	pl	short	dobra
+short-05	pl	short	stop
+short-06	pl	short	koniec rozmowy
+short-07	en	short	yes
+short-08	en	short	no, undo that

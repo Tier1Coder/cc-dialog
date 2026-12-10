@@ -15,7 +15,7 @@ cc-dialog: local two-way voice conversation for Claude Code. A TypeScript mod ow
 ## Where things live
 
 ```
-src/cc_dialog/   Python sidecar (cli.py, later speech, audio, speakable, models)
+src/cc_dialog/   Python sidecar (cli.py, models.py (download + SHA-256), speech.py (VAD, STT, TTS), bench.py (benchmark); later audio, speakable)
 hooks/           TypeScript mod (planned, stage 2)
 tests/           unit/, integration/, mod tests, e2e
 evals/speech/    benchmark sentences (recordings stay local, git-ignored)

@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: draft design. Nothing described here is implemented yet, and details may change after the stage 2 spike. The rationale is in [ADR 0001](../decisions/0001-mod-plus-sidecar.md).
+Status: draft design. The speech layer (`models.py`, `speech.py`) and the benchmark tool (`bench.py`) exist. The mod, the sidecar `serve` loop and audio I/O are not built yet, and details may change after the stage 2 spike. The rationale is in [ADR 0001](../decisions/0001-mod-plus-sidecar.md).
 
 ## Components
 
@@ -12,7 +12,7 @@ Runs inside Claude Code and owns turn-taking. It starts the sidecar with `$.proc
 
 ### Sidecar (Python)
 
-Runs as a child process, CPU only, and owns all audio: microphone capture (`arecord`), voice activity detection (Silero VAD), speech-to-text (Parakeet TDT 0.6B v3 as the starting point; Whisper large-v3-turbo as a slower, wider option), text-to-speech (engine to be settled by listening tests), and playback (`pw-play`). The sidecar plays audio itself because mod audio is silent in a Linux terminal.
+Runs as a child process, CPU only, and owns all audio: microphone capture (`arecord`), voice activity detection (Silero VAD), speech-to-text (Whisper large-v3-turbo by default, Parakeet TDT 0.6B v3 optional), text-to-speech (Supertonic 3, speaker 5), see [ADR 0002](../decisions/0002-speech-models.md) and [ADR 0003](../decisions/0003-whisper-default-recognizer.md), and playback (`pw-play`). The sidecar plays audio itself because mod audio is silent in a Linux terminal.
 
 ### Half-duplex rule
 
@@ -45,24 +45,25 @@ sequenceDiagram
     Sidecar->>Sidecar: open mic, listen
 ```
 
-## Planned files
+## Files
 
-Claude Code wiring and pure logic are kept apart so that the logic can be tested without Claude Code.
+Files marked (planned) do not exist yet. Claude Code wiring and pure logic are kept apart so that the logic can be tested without Claude Code.
 
-- `hooks/dialog.ts`: Claude Code wiring (commands, process management, event handlers).
-- `hooks/turns.ts`: pure turn logic (the state machine for listening, working, speaking).
-- `src/cc_dialog/cli.py`: sidecar entry point and JSON Lines loop.
-- `src/cc_dialog/speech.py`: speech-to-text and text-to-speech engines.
-- `src/cc_dialog/audio.py`: microphone capture, voice activity detection, playback.
-- `src/cc_dialog/speakable.py`: converting answers to text suitable for speech.
-- `src/cc_dialog/models.py`: model download, pinning, and loading.
+- `hooks/dialog.ts` (planned): Claude Code wiring (commands, process management, event handlers).
+- `hooks/turns.ts` (planned): pure turn logic (the state machine for listening, working, speaking).
+- `src/cc_dialog/cli.py`: command line (`setup`, `bench`); the JSON Lines `serve` loop is planned.
+- `src/cc_dialog/speech.py`: voice activity detection, speech-to-text and text-to-speech.
+- `src/cc_dialog/audio.py` (planned): microphone capture, voice activity detection, playback.
+- `src/cc_dialog/speakable.py` (planned): converting answers to text suitable for speech.
+- `src/cc_dialog/models.py`: model download and SHA-256 verification.
+- `src/cc_dialog/bench.py`: speech benchmark.
 
 ## Known constraints
 
 - After Esc, mod submissions are refused until the user types, so the user must be told to type once to resume.
 - Prompts submitted by a mod keep plugin origin even with `asUser`; auto-mode behaviour must be tested.
 - Permission prompts are announced by voice but approved by keyboard.
-- Languages beyond those the local models support fall back to text or a robotic voice.
+- Only languages supported by both the recognizer and Supertonic 3 work in v0.1; other languages are not supported (see [ADR 0002](../decisions/0002-speech-models.md), [ADR 0003](../decisions/0003-whisper-default-recognizer.md)).
 
 ## Protocol
 
