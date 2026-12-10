@@ -39,8 +39,12 @@ def cmd_bench(args: argparse.Namespace) -> int:
 
 
 def cmd_serve(args: argparse.Namespace) -> int:
-    print("cc-dialog serve: not implemented yet", file=sys.stderr)
-    return 2
+    from cc_dialog import serve
+
+    if not args.fake:
+        print("cc-dialog serve: real audio arrives in stage 3", file=sys.stderr)
+        return 2
+    return serve.serve(serve.FakeBackend(args.fake, args.say_log), sys.stdin, sys.stdout)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -64,7 +68,11 @@ def build_parser() -> argparse.ArgumentParser:
     tts.add_argument("--count", type=int, default=5)
     bench.set_defaults(handler=cmd_bench)
 
-    serve = sub.add_parser("serve", help="run the sidecar (stage 3)")
+    serve = sub.add_parser("serve", help="run the sidecar")
+    serve.add_argument("--fake", type=Path, metavar="SCRIPT", help="play utterances from SCRIPT")
+    serve.add_argument(
+        "--say-log", type=Path, metavar="PATH", help="append spoken text (fake mode)"
+    )
     serve.set_defaults(handler=cmd_serve)
     return parser
 

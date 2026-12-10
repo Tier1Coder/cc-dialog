@@ -4,9 +4,9 @@ from unittest.mock import patch
 from cc_dialog import cli
 
 
-def test_serve_not_implemented(capsys):
+def test_serve_without_fake_exits_2(capsys):
     assert cli.main(["serve"]) == 2
-    assert "not implemented" in capsys.readouterr().err
+    assert "stage 3" in capsys.readouterr().err
 
 
 def test_setup_models_option():
