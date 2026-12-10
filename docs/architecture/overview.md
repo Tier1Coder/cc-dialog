@@ -12,7 +12,7 @@ Runs inside Claude Code and owns turn-taking. It starts the sidecar with `$.proc
 
 ### Sidecar (Python)
 
-Runs as a child process, CPU only, and owns all audio: microphone capture (`arecord`), voice activity detection (Silero VAD), speech-to-text (Parakeet TDT 0.6B v3), text-to-speech (Supertonic 3, speaker 5), see [ADR 0002](../decisions/0002-speech-models.md), and playback (`pw-play`). The sidecar plays audio itself because mod audio is silent in a Linux terminal.
+Runs as a child process, CPU only, and owns all audio: microphone capture (`arecord`), voice activity detection (Silero VAD), speech-to-text (Whisper large-v3-turbo by default, Parakeet TDT 0.6B v3 optional), text-to-speech (Supertonic 3, speaker 5), see [ADR 0002](../decisions/0002-speech-models.md) and [ADR 0003](../decisions/0003-whisper-default-recognizer.md), and playback (`pw-play`). The sidecar plays audio itself because mod audio is silent in a Linux terminal.
 
 ### Half-duplex rule
 
@@ -63,7 +63,7 @@ Files marked (planned) do not exist yet. Claude Code wiring and pure logic are k
 - After Esc, mod submissions are refused until the user types, so the user must be told to type once to resume.
 - Prompts submitted by a mod keep plugin origin even with `asUser`; auto-mode behaviour must be tested.
 - Permission prompts are announced by voice but approved by keyboard.
-- Only languages supported by both Parakeet v3 and Supertonic 3 work in v0.1; other languages are not supported (see [ADR 0002](../decisions/0002-speech-models.md)).
+- Only languages supported by both the recognizer and Supertonic 3 work in v0.1; other languages are not supported (see [ADR 0002](../decisions/0002-speech-models.md), [ADR 0003](../decisions/0003-whisper-default-recognizer.md)).
 
 ## Protocol
 

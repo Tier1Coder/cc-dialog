@@ -52,7 +52,7 @@ Details: [docs/architecture/overview.md](docs/architecture/overview.md).
 
 ## Languages
 
-v0.1 covers the languages that both Parakeet v3 (25 European languages) and Supertonic 3 support. Polish and English are tested. Whisper is only a possible later opt-in for other languages, not part of v0.1.
+v0.1 covers the languages that Supertonic 3 supports for speech output; Whisper recognises about 99 languages, and the optional Parakeet v3 recogniser covers 25 European ones. Polish and English are tested.
 
 ## Requirements
 
@@ -88,7 +88,8 @@ Models are downloaded during setup and verified by SHA-256. They are never bundl
 
 | Purpose | Model | Licence |
 |---------|-------|---------|
-| Speech recognition | Parakeet TDT 0.6B v3 int8 | CC-BY-4.0 |
+| Speech recognition (default) | Whisper large-v3-turbo int8 | MIT |
+| Speech recognition (optional, fast) | Parakeet TDT 0.6B v3 int8 | CC-BY-4.0 |
 | Voice activity detection | Silero VAD | MIT |
 | Speech output | Supertonic 3 int8, speaker 5 | OpenRAIL-M |
 

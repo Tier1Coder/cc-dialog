@@ -1,6 +1,6 @@
 # 0002. Speech models and voice
 
-- Status: Accepted (owner approval 2026-12-10)
+- Status: Accepted (owner approval 2026-12-10); speech-to-text choice superseded by 0003
 - Date: 2026-12-10
 
 ## Context
