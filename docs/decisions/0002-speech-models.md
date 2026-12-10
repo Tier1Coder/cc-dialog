@@ -16,7 +16,7 @@ Speech-to-text results:
 
 Whisper looped on short phrases (for example "Stop. Stop. Stop."). Parakeet produced no non-Latin output. Without trimming, short replies failed ("yes" came back empty). With Silero VAD trimming and about 0.3 s of pre-roll, about 47 of 50 utterances kept their meaning (about 94%, judged by hand), above the 90% threshold.
 
-Voices: in a blind ranking of 5 sentences, Supertonic speaker 5 ranked first every time, Supertonic 0 second, Piper gosia and darkman last. Piper Polish voices also do not run inside sherpa-onnx 2.x (espeak-ng removed), so Piper would need a separate GPL program.
+Voices: in a blind ranking of 5 sentences, Supertonic speaker 5 ranked first in 4 of 5 sentences (all three Polish ones, pl-05, pl-09 and mix-01, and short-07); on the one English sentence, en-05, speaker 0 ranked first. Piper gosia and darkman ranked last on every Polish sentence. One English sample is too few to justify a separate English voice, so v0.1 uses speaker 5 for all languages and revisits this if English users report otherwise. Piper Polish voices also do not run inside sherpa-onnx 2.x (espeak-ng removed), so Piper would need a separate GPL program.
 
 Mixed sentences: in a blind ranking of 6 sentences with three variants, per-segment language switching (English terms synthesised with lang=en) ranked last in all 6 (the owner called it "completely wrong"). Plain Polish reading and phonetic respelling tied (each first 3 times, second 3 times). Respelling won for commit, README and hook, and lost for pytest, Docker and build.
 
@@ -51,6 +51,6 @@ Mitigations and stage 3 follow-ups:
 
 - Whisper large-v3-turbo int8: rejected. Median 4.98 s fails the 3 s target, and it loops on short phrases (short WER 0.75).
 - Piper voices (gosia, darkman): rejected. Ranked last, and they do not run in sherpa-onnx 2.x, so they would need a separate GPL program.
-- Supertonic speaker 0: ranked second to speaker 5 every time on Polish; not chosen.
+- Supertonic speaker 0: ranked second to speaker 5 on every Polish sentence and first on the single English sentence; not chosen because one sample does not justify a per-language voice.
 - Per-segment language switching for English terms: rejected. Ranked last in all 6 mixed sentences.
 - Respelling every English term: rejected. It tied with plain reading and hurt pytest, Docker and build; hence respell only the words the plain reading gets wrong.
