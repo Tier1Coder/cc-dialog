@@ -1,6 +1,34 @@
 from pathlib import Path
 
+import numpy as np
+
 from cc_dialog import bench
+
+
+def tone(amp: float, seconds: float = 1.0, rate: int = 16000) -> np.ndarray:
+    return np.full(int(seconds * rate), amp, dtype=np.float32)
+
+
+def test_level_report_normal():
+    out = bench.level_report(tone(0.3), 16000)
+    assert out == "peak -10.5 dBFS, rms -10.5 dBFS"
+
+
+def test_level_report_too_quiet():
+    assert "too quiet" in bench.level_report(tone(0.01), 16000)
+
+
+def test_level_report_clipping():
+    assert "clipping" in bench.level_report(tone(1.0), 16000)
+
+
+def test_level_report_too_short():
+    assert "no speech?" in bench.level_report(tone(0.3, seconds=0.1), 16000)
+
+
+def test_level_report_all_zero():
+    out = bench.level_report(np.zeros(16000, dtype=np.float32), 16000)
+    assert out.startswith("peak -inf dBFS") and "too quiet" in out
 
 
 def test_load_sentences(tmp_path: Path):

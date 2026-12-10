@@ -14,6 +14,8 @@ import urllib.request
 from pathlib import Path
 from typing import Literal, NamedTuple
 
+import numpy as np
+
 SENTENCES = Path("evals/speech/sentences.tsv")
 RECORDINGS = Path("evals/speech/recordings")
 RESULTS = Path("evals/speech/results")
@@ -76,6 +78,24 @@ def p90(values: list[float]) -> float:
     """Nearest-rank 90th percentile."""
     s = sorted(values)
     return s[math.ceil(0.9 * len(s)) - 1]
+
+
+def level_report(samples: np.ndarray, sample_rate: int) -> str:
+    """Peak and RMS in dBFS plus warnings for a recording that is too quiet, clipped or short."""
+
+    def db(x: float) -> float:
+        return 20 * math.log10(x) if x > 0 else -math.inf
+
+    peak = db(float(np.max(np.abs(samples)))) if len(samples) else -math.inf
+    rms = db(float(np.sqrt(np.mean(np.square(samples))))) if len(samples) else -math.inf
+    out = f"peak {peak:.1f} dBFS, rms {rms:.1f} dBFS"
+    if peak < -20:
+        out += " — too quiet, move closer or raise input volume"
+    if peak > -0.5:
+        out += " — clipping, lower input volume"
+    if len(samples) / sample_rate < 0.3:
+        out += " — no speech?"
+    return out
 
 
 def md_table(header: list[str], rows: list[list[str]]) -> str:
@@ -158,6 +178,8 @@ def play(path: Path) -> None:
 
 
 def run_record(start: str | None = None, sentences: Path = SENTENCES) -> int:
+    from cc_dialog import speech
+
     rows = load_sentences(sentences)
     if start:
         ids = [s.id for s in rows]
@@ -165,16 +187,24 @@ def run_record(start: str | None = None, sentences: Path = SENTENCES) -> int:
             print(f"unknown id: {start}", file=sys.stderr)
             return 1
         rows = rows[ids.index(start) :]
+    print("Recording 16 kHz mono 16-bit from the system default microphone.")
     for s in rows:
         path = RECORDINGS / f"{s.id}.wav"
         if path.exists():
             continue
+        print(f"\n[{s.id}] {s.text}")
+        if input("Enter to record, q to quit: ").strip().lower() == "q":
+            return 0
         while True:
-            print(f"\n[{s.id}] {s.text}")
-            if input("Enter to record, q to quit: ").strip().lower() == "q":
-                return 0
             record_to(path)
-            if input("Enter to keep, r to redo: ").strip().lower() != "r":
+            print(level_report(*speech.read_wav(path)))
+            key = input("Enter keep · p play · r redo · q quit: ").strip().lower()
+            while key == "p":
+                play(path)
+                key = input("Enter keep · p play · r redo · q quit: ").strip().lower()
+            if key == "q":
+                return 0
+            if key != "r":
                 break
     print("done")
     return 0
