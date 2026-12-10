@@ -2,6 +2,7 @@ import re
 import socket
 import time
 
+import numpy as np
 import pytest
 
 from cc_dialog import speech
@@ -19,7 +20,7 @@ def norm(text):
 
 @pytest.fixture(scope="module")
 def models():
-    for name in ("parakeet", "whisper", "supertonic"):
+    for name in ("parakeet", "whisper", "supertonic", "vad"):
         ensure(name)
 
 
@@ -66,3 +67,14 @@ def test_whisper_polish(tts):
     heard = timed("whisper pl", speech.transcribe, asr, audio, 16000)
     print(f"whisper pl: {heard!r}")
     assert "uruchom testy jednostkowe" in norm(heard)
+
+
+def test_trim_cuts_silence_but_keeps_speech(tts):
+    samples, rate = speech.synthesize(tts, EN, "en")
+    speech_audio = speech.to_16k(samples, rate)
+    silence = np.zeros(3 * 16000, dtype=np.float32)
+    padded = np.concatenate([silence, speech_audio, silence])
+    trimmed = speech.trim(speech.load_vad(), padded, 16000)
+    assert len(trimmed) < len(padded) - 4 * 16000
+    asr = speech.load_recognizer("parakeet")
+    assert "run the unit tests" in norm(speech.transcribe(asr, trimmed, 16000))

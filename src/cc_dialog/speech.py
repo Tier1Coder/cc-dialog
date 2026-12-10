@@ -92,3 +92,20 @@ def load_vad():
     config.silero_vad.model = str(ensure("vad") / "silero_vad.onnx")
     config.sample_rate = 16000
     return s.VoiceActivityDetector(config, buffer_size_in_seconds=30)
+
+
+def trim(vad, samples: np.ndarray, sample_rate: int, pad: float = 0.3) -> np.ndarray:
+    """Keep the speech spans plus pad seconds of real audio around them; return 16 kHz audio."""
+    x = to_16k(samples, sample_rate)
+    vad.reset()
+    for i in range(0, len(x) - 511, 512):
+        vad.accept_waveform(x[i : i + 512])
+    vad.flush()
+    spans = []
+    while not vad.empty():
+        start = vad.front.start
+        spans.append((start, start + len(vad.front.samples)))
+        vad.pop()
+    if not spans:
+        return x
+    return x[max(0, spans[0][0] - int(pad * 16000)) : spans[-1][1] + int(pad * 16000)]

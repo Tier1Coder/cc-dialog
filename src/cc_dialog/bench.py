@@ -155,6 +155,7 @@ def stt_report(sentences: list[Sentence], data: dict) -> str:
     thead = ["id", "reference"] + [x for m in models for x in (m, f"WER {m}")]
     return (
         "# Speech-to-text results\n\n"
+        "Utterances were VAD-trimmed (Silero) with 0.3 s padding before transcription.\n\n"
         f"{md_table(head, summary)}\n\n## Per utterance\n\n{md_table(thead, table)}\n"
     )
 
@@ -217,6 +218,7 @@ def run_stt_worker(model: Literal["parakeet", "whisper"]) -> int:
     from cc_dialog import speech
 
     rows = [s for s in load_sentences() if (RECORDINGS / f"{s.id}.wav").exists()]
+    vad = speech.load_vad()
     load_seconds = 0.0
     for lang in sorted({s.lang if model == "whisper" else "" for s in rows}):
         t0 = time.perf_counter()
@@ -226,8 +228,9 @@ def run_stt_worker(model: Literal["parakeet", "whisper"]) -> int:
             if (s.lang if model == "whisper" else "") != lang:
                 continue
             samples, sr = speech.read_wav(RECORDINGS / f"{s.id}.wav")
+            samples = speech.trim(vad, samples, sr)
             t0 = time.perf_counter()
-            text = speech.transcribe(rec, samples, sr)
+            text = speech.transcribe(rec, samples, 16000)
             line = {"id": s.id, "text": text, "seconds": time.perf_counter() - t0}
             print(json.dumps(line, ensure_ascii=False), flush=True)
         del rec
@@ -292,11 +295,11 @@ def run_tts(count: int) -> int:
     out_dir = RECORDINGS / "tts"
     out_dir.mkdir(parents=True, exist_ok=True)
     lines = []
-    for s in rows:
+    for n, s in enumerate(rows):
         voices = ["supertonic-0", "supertonic-5"]
         if s.lang == "pl":
             voices += [f"piper-{v}" for v in PIPER_VOICES]
-        labelled = shuffled_labels(voices, SEED)
+        labelled = shuffled_labels(voices, SEED + n)
         for label, voice in labelled:
             path = out_dir / f"{s.id}-{label}.wav"
             if voice.startswith("supertonic"):
@@ -316,7 +319,10 @@ def run_tts(count: int) -> int:
         names = dict(labelled)
         lines.append(f"- {s.id}: " + " > ".join(f"{label} ({names[label]})" for label in ranking))
     RESULTS.mkdir(parents=True, exist_ok=True)
-    with (RESULTS / "tts.md").open("a", encoding="utf-8") as f:
-        f.write(f"\n## Ranking {time.strftime('%Y-%m-%d %H:%M')}\n\n" + "\n".join(lines) + "\n")
+    path = RESULTS / "tts.md"
+    title = "" if path.exists() else "# Text-to-speech blind ranking\n"
+    with path.open("a", encoding="utf-8") as f:
+        f.write(f"{title}\n## Ranking {time.strftime('%Y-%m-%d %H:%M')}\n\n")
+        f.write("\n".join(lines) + "\n")
     print(f"appended to {RESULTS / 'tts.md'}")
     return 0
