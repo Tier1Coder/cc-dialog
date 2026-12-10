@@ -5,7 +5,7 @@ Two-way spoken conversations with Claude Code, with all speech processing on you
 [![CI](https://github.com/Tier1Coder/cc-dialog/actions/workflows/ci.yml/badge.svg)](https://github.com/Tier1Coder/cc-dialog/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Status: pre-alpha. Not usable yet.** The project is in stage 0 (foundation) of the [plan](docs/sdlc/plan.md). Everything below describes the intended v0.1 behaviour.
+> **Status: pre-alpha. Not usable yet.** Stage 1 is done (speech models chosen, see [ADR 0002](docs/decisions/0002-speech-models.md)); stage 2 (mod spike) is next, per the [plan](docs/sdlc/plan.md). Nothing is usable for conversation yet. Everything below describes the intended v0.1 behaviour.
 
 ## What it is
 
@@ -52,14 +52,14 @@ Details: [docs/architecture/overview.md](docs/architecture/overview.md).
 
 ## Languages
 
-Polish and English first. The Parakeet model covers 25 European languages; other languages are planned via Whisper. The supported set will be documented at release.
+v0.1 covers the languages that both Parakeet v3 (25 European languages) and Supertonic 3 support. Polish and English are tested. Whisper is only a possible later opt-in for other languages, not part of v0.1.
 
 ## Requirements
 
 - Linux with PipeWire or ALSA (`pw-play`, `arecord`).
 - Claude Code 2.1.341 or newer.
 - [uv](https://docs.astral.sh/uv/); it installs Python 3.15.
-- Enough free RAM for the sidecar (see the TR-4 target in `docs/sdlc/spec/technical-requirements.md`; to be confirmed by the stage 1 benchmark).
+- Enough free RAM for the sidecar (see the TR-4 target in `docs/sdlc/spec/technical-requirements.md`; the stage 1 benchmark measured about 1.2 GB peak for the speech models).
 
 ## Installation (available from v0.1)
 
@@ -84,13 +84,13 @@ Then run the one-time setup command, which downloads and verifies the speech mod
 
 ## Models and licences
 
-Models are downloaded during setup and verified by SHA-256. They are never bundled in this repository.
+Models are downloaded during setup and verified by SHA-256. They are never bundled in this repository. Choice and benchmark results: [ADR 0002](docs/decisions/0002-speech-models.md).
 
 | Purpose | Model | Licence |
 |---------|-------|---------|
-| Speech recognition | Parakeet TDT 0.6B v3 | CC-BY-4.0 |
+| Speech recognition | Parakeet TDT 0.6B v3 int8 | CC-BY-4.0 |
 | Voice activity detection | Silero VAD | MIT |
-| Speech output | To be chosen in stage 1: Supertonic 3 or Piper voices | Supertonic 3: OpenRAIL-M; Piper: GPL-3.0 engine, run as a separate program |
+| Speech output | Supertonic 3 int8, speaker 5 | OpenRAIL-M |
 
 ## Development
 
@@ -104,6 +104,10 @@ uv run pytest -m "not slow"
 
 See [docs/testing/strategy.md](docs/testing/strategy.md) for the test levels and [docs/sdlc/](docs/sdlc/) for intent, specification and plan.
 
+## Benchmark
+
+Stage 1 tooling: `cc-dialog setup` downloads the models; `cc-dialog bench record|stt|tts` records and measures. See [evals/speech/README.md](evals/speech/README.md).
+
 ## Documentation
 
 | Folder | Content |
@@ -116,8 +120,8 @@ See [docs/testing/strategy.md](docs/testing/strategy.md) for the test levels and
 
 ## Roadmap
 
-0. Foundation: repository, tooling, intent, specification, documents.
-1. Speech benchmark: choose recognition model and voice on real recordings.
+0. Foundation: repository, tooling, intent, specification, documents (done).
+1. Speech benchmark: choose recognition model and voice on real recordings (done, ADR 0002).
 2. Mod spike: prove turn-taking in Claude Code with a fake sidecar.
 3. Working version: audio, VAD, full loop, tests, manual acceptance.
 4. Release 0.1.0: setup command, marketplace entry, notices, tag.
