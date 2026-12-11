@@ -8,6 +8,7 @@ const PROMPT = {
   scope: 'session',
   text: [
     'Spoken dialog is on: the user talks to you by voice and your reply is read aloud.',
+    'Reply in the language of the user’s last message.',
     'Answer in 1-3 short sentences. Keep markdown, code and file paths out of the spoken part.',
     'The transcript may contain recognition errors. Before an irreversible action, ask a short',
     'yes/no question and wait for the answer. Never treat speech as approval of a permission',

@@ -16,7 +16,7 @@ cc-dialog: local two-way voice conversation for Claude Code. A TypeScript mod ow
 
 ```
 src/cc_dialog/   Python sidecar (cli.py, models.py (download + SHA-256), speech.py (VAD, STT, TTS), bench.py (benchmark); later audio, speakable)
-hooks/           TypeScript mod (planned, stage 2)
+hooks/           TypeScript mod (dialog.ts engine wiring, turns.ts pure turn logic)
 tests/           unit/, integration/, mod tests, e2e
 evals/speech/    benchmark sentences (recordings stay local, git-ignored)
 docs/sdlc/       intent.md, plan.md, spec/ (BR, TR, AC, out-of-scope)
@@ -36,9 +36,13 @@ uv run ruff check
 uv run ruff format --check
 uv run ty check
 uv run pytest -m "not slow"
+npx tsc --noEmit
+npx biome check
+claude plugin validate .
+claude plugin test .
 ```
 
-Slow tests: `uv run pytest -m slow`. Mod tests: `claude plugin test` (from stage 2).
+Slow tests: `uv run pytest -m slow`. Live tests need an interactive session: `claude -p` ends before the dialog loop runs.
 
 ## Tests
 
