@@ -2,9 +2,36 @@
   "name": "cc-dialog",
   "version": "0.0.0",
   "description": "Two-way voice conversations for Claude Code, processed locally.",
-  "author": { "name": "Tier1Coder" },
+  "author": {
+    "name": "Tier1Coder"
+  },
   "homepage": "https://github.com/Tier1Coder/cc-dialog",
   "repository": "https://github.com/Tier1Coder/cc-dialog",
   "license": "MIT",
-  "keywords": ["voice", "speech", "conversation", "accessibility"]
+  "keywords": [
+    "voice",
+    "speech",
+    "conversation",
+    "accessibility"
+  ],
+  "userConfig": {
+    "uv": {
+      "type": "string",
+      "title": "uv command",
+      "description": "Path to uv, used to start the sidecar.",
+      "default": "uv"
+    },
+    "fakeScript": {
+      "type": "string",
+      "title": "Fake script",
+      "description": "Test only: run the sidecar in fake mode with this script file.",
+      "default": ""
+    },
+    "sayLog": {
+      "type": "string",
+      "title": "Say log",
+      "description": "Test only: file the fake sidecar logs spoken text to.",
+      "default": ""
+    }
+  }
 }

@@ -1,0 +1,30 @@
+Tura 1: ile to dwa plus dwa?
+Turn 2: show me that file
+Tura 3: pokaż mi ten plik
+Turn 4: run the tests
+Tura 5: uruchom testy
+Turn 6: what changed in the last commit?
+Tura 7: co się zmieniło w ostatnim commicie?
+Turn 8: thanks, that is all
+Tura 9: dziękuję, to wszystko
+Turn 10: what is two plus two?
+Tura 11: ile to dwa plus dwa?
+Turn 12: show me that file
+Tura 13: pokaż mi ten plik
+Turn 14: run the tests
+Tura 15: uruchom testy
+Turn 16: what changed in the last commit?
+Tura 17: co się zmieniło w ostatnim commicie?
+Turn 18: thanks, that is all
+Tura 19: dziękuję, to wszystko
+Turn 20: what is two plus two?
+Tura 21: ile to dwa plus dwa?
+Turn 22: show me that file
+Tura 23: pokaż mi ten plik
+Turn 24: run the tests
+Tura 25: uruchom testy
+Turn 26: what changed in the last commit?
+Tura 27: co się zmieniło w ostatnim commicie?
+Turn 28: thanks, that is all
+Tura 29: dziękuję, to wszystko
+koniec rozmowy
