@@ -1,0 +1,12 @@
+{
+  "name": "cc-dialog-mod",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit -p . && biome check hooks tests/mod"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "typescript": "7.0.2"
+  }
+}

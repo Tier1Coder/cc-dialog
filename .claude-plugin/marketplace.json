@@ -1,0 +1,5 @@
+{
+  "name": "cc-dialog",
+  "owner": { "name": "Tier1Coder" },
+  "plugins": [{ "name": "cc-dialog", "source": "./" }]
+}

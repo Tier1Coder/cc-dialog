@@ -1,0 +1,38 @@
+{
+  "name": "cc-dialog",
+  "version": "0.1.0",
+  "description": "Reads Claude Code's replies aloud with a local voice; talk to it with the built-in /voice dictation.",
+  "author": {
+    "name": "Tier1Coder"
+  },
+  "homepage": "https://github.com/Tier1Coder/cc-dialog",
+  "repository": "https://github.com/Tier1Coder/cc-dialog",
+  "license": "MIT",
+  "keywords": [
+    "voice",
+    "speech",
+    "conversation",
+    "accessibility"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "uv": {
+      "type": "string",
+      "title": "uv command",
+      "description": "Path to uv, used to start the sidecar.",
+      "default": "uv"
+    },
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Spoken language of the dialog: pl or en.",
+      "default": "pl"
+    },
+    "sayLog": {
+      "type": "string",
+      "title": "Say log",
+      "description": "Test only: run the sidecar in fake mode, logging spoken text to this file.",
+      "default": ""
+    }
+  }
+}

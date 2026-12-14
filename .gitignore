@@ -1,6 +1,18 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
-.env
+.pytest_cache/
+.ruff_cache/
+dist/
+# Node
+node_modules/
+# Claude Code writes these at load time
+.claude-plugin/types/
+# Local data: models never go to git
 models/
 *.wav
+!tests/fixtures/**/*.wav
+# Secrets and OS files
+.env
+.DS_Store
